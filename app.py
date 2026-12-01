@@ -7,8 +7,8 @@ app = Flask(__name__)
 def home():
     return jsonify({
         "status": "ok",
-        "message": "Hello from Ali CI/CD on AWS SEE THS CHANGE IN  the Ubuntu!",
-        "version": "4.0"
+        "message": "Hello from PALLAVI CI/CD on AWS SEE THS CHANGE IN  the Ubuntu!",
+        "version": "5.0"
     }), 200
 
 
