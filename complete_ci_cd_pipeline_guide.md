@@ -203,7 +203,7 @@ git init
 git add .
 git commit -m "Initial Flask app and unit tests"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/cicd-demo.git
+git remote add origin https://github.com/afakali2719-netizen/cicd-demo.git
 git push -u origin main
 ```
 *(Replace `YOUR_USERNAME` with your actual GitHub username.)*
@@ -250,14 +250,16 @@ ssh -i ~/.ssh/cicd-key.pem ubuntu@<EC2_PUBLIC_IP>
 
 **Windows (PowerShell):**
 ```powershell
-ssh -i C:\Users\YourName\.ssh\cicd-key.pem ubuntu@<EC2_PUBLIC_IP>
+mkdir -Force "$env:USERPROFILE\.ssh"
+Copy-Item "C:\Users\Computeer Hospital\Downloads\cicd-key.pem" "$env:USERPROFILE\.ssh\cicd-key.pem"
+ssh -i "$env:USERPROFILE\.ssh\cicd-key.pem" ubuntu@15.206.211.98
 ```
 *(Type `yes` if asked about host authenticity.)*
 
 ### Commands to type INSIDE the Ubuntu server (`ubuntu@...:~$`)
 ```bash
 sudo apt update && sudo apt install -y python3-pip python3-venv git
-git clone https://github.com/YOUR_USERNAME/cicd-demo.git
+git clone  https://github.com/afakali2719-netizen/cicd-demo.git
 cd cicd-demo
 python3 -m venv venv
 source venv/bin/activate
@@ -273,7 +275,7 @@ nohup python app.py > app.log 2>&1 &
    curl http://localhost:5000/health
    ```
 2. On your **laptop browser**, open:
-   `http://<EC2_PUBLIC_IP>:5000/`
+   `http://15.206.211.98:5000/`
    You should see the JSON response:
    `{"message": "Hello from CI/CD on AWS Ubuntu!", "status": "ok", "version": "1.0"}`
 3. Type `exit` in the Ubuntu terminal to return to your laptop terminal.
