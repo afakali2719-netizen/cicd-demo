@@ -37,3 +37,5 @@ jobs:
             pip install -r requirements.txt
             pkill -f "python app.py" || true
             nohup python app.py > app.log 2>&1 &
+            sleep 2
+            curl -f http://localhost:5000/health || true
