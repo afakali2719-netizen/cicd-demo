@@ -38,10 +38,11 @@ jobs:
             git pull origin main
             source venv/bin/activate
             pip install -r requirements.txt
-            pkill -f "python app.py" || true
+            pkill -f "python.* app.py" || true
+            sleep 2
             nohup python app.py > app.log 2>&1 &
             sleep 3
             cat app.log | head -5
-            curl -f http://localhost:5000/health || true
+            curl -f http://localhost:5000/health
             echo "Deployment completed successfully"
           EOF
