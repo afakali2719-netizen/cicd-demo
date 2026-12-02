@@ -1,15 +1,11 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
 
 
 @app.route("/")
 def home():
-    return jsonify({
-        "status": "ok",
-        "message": "Hello from PALLAVI CI/CD on AWS SEE THS CHANGE IN  the Ubuntu!",
-        "version": "5.0"
-    }), 200
+    return render_template("index.html")
 
 
 @app.route("/health")
